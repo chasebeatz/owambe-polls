@@ -13,21 +13,23 @@ const initialState: CreatePollState = {
   options: Array(OPTION_BOXES).fill(''),
 }
 
-const inputClass =
-  'w-full rounded-2xl border-2 border-zinc-300 px-4 py-3 text-lg outline-none transition focus:border-fuchsia-600 focus:ring-4 focus:ring-fuchsia-200'
-
-export default function NewPollForm() {
+export default function NewPollForm({ events }: { events: { id: number; name: string }[] }) {
   const [state, action, isPending] = useActionState(createPoll, initialState)
 
   return (
-    <section className="rounded-3xl bg-white p-6 text-zinc-900 shadow-[0_10px_0_rgba(0,0,0,0.2)] sm:p-8">
-      <h2 className="text-3xl font-black tracking-tight">New poll</h2>
+    <section className="card p-6 sm:p-8">
+      <div className="flex items-center gap-3">
+        <span aria-hidden="true" className="grid h-11 w-11 place-items-center rounded-full border-[3px] border-plum-950 bg-gold-400 text-xl">
+          ✦
+        </span>
+        <h2 className="font-display text-2xl font-black sm:text-3xl">New poll</h2>
+      </div>
 
       {/* The key remounts the inputs after each submit, so they show what the action returned:
           what you typed after an error, empty boxes after a success. */}
       <form key={JSON.stringify(state)} action={action} className="mt-6 space-y-5">
         <div>
-          <label htmlFor="question" className="mb-2 block text-sm font-bold uppercase tracking-wider text-fuchsia-700">
+          <label htmlFor="question" className="field-label">
             Question
           </label>
           <input
@@ -36,33 +38,53 @@ export default function NewPollForm() {
             defaultValue={state.question}
             maxLength={120}
             placeholder="Whose jollof wins?"
-            className={inputClass}
+            className="field"
           />
         </div>
 
         <fieldset>
-          <legend className="mb-2 block text-sm font-bold uppercase tracking-wider text-fuchsia-700">
-            Options <span className="font-normal normal-case tracking-normal text-zinc-500">(2 to 6, leave the rest empty)</span>
+          <legend className="field-label">
+            Options <span className="font-sans font-medium normal-case tracking-normal text-plum-700/70">(2 to 6, leave the rest empty)</span>
           </legend>
           <div className="grid gap-3 sm:grid-cols-2">
             {Array.from({ length: OPTION_BOXES }, (_, i) => (
-              <input
-                key={i}
-                name="option"
-                aria-label={`Option ${i + 1}`}
-                defaultValue={state.options[i] ?? ''}
-                maxLength={60}
-                placeholder={`Option ${i + 1}`}
-                className={inputClass}
-              />
+              <div key={i} className="relative">
+                <span
+                  aria-hidden="true"
+                  className="font-display pointer-events-none absolute left-3 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-full bg-plum-900 text-xs font-bold text-gold-400"
+                >
+                  {String.fromCharCode(65 + i)}
+                </span>
+                <input
+                  name="option"
+                  aria-label={`Option ${i + 1}`}
+                  defaultValue={state.options[i] ?? ''}
+                  maxLength={60}
+                  placeholder={`Option ${i + 1}`}
+                  className="field pl-12"
+                />
+              </div>
             ))}
           </div>
         </fieldset>
 
-        <button
-          disabled={isPending}
-          className="w-full rounded-full bg-black px-6 py-4 text-xl font-black text-yellow-300 shadow-[0_6px_0_rgba(0,0,0,0.25)] transition hover:-translate-y-0.5 hover:bg-zinc-800 active:translate-y-0.5 disabled:cursor-wait disabled:opacity-60 sm:w-auto sm:px-12"
-        >
+        {events.length > 0 ? (
+          <div>
+            <label htmlFor="event_id" className="field-label">
+              Add to event <span className="font-sans font-medium normal-case tracking-normal text-plum-700/70">(optional)</span>
+            </label>
+            <select id="event_id" name="event_id" defaultValue="" className="field">
+              <option value="">No event: a poll on its own</option>
+              {events.map((event) => (
+                <option key={event.id} value={event.id}>
+                  {event.name}
+                </option>
+              ))}
+            </select>
+          </div>
+        ) : null}
+
+        <button disabled={isPending} className="btn btn-coral btn-lg w-full sm:w-auto">
           {isPending ? 'Saving…' : 'Create poll'}
         </button>
       </form>
@@ -70,8 +92,8 @@ export default function NewPollForm() {
       {state.message ? (
         <p
           role={state.ok ? 'status' : 'alert'}
-          className={`mt-5 rounded-2xl border-2 px-4 py-3 font-semibold ${
-            state.ok ? 'border-green-300 bg-green-50 text-green-800' : 'border-red-300 bg-red-50 text-red-700'
+          className={`mt-5 rounded-2xl border-[3px] px-4 py-3 font-bold ${
+            state.ok ? 'border-teal-500 bg-teal-400/20 text-plum-900' : 'border-coral-500 bg-coral-400/15 text-coral-500'
           }`}
         >
           {state.message}

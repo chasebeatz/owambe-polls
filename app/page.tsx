@@ -1,53 +1,82 @@
 import Link from 'next/link'
 
-// Decorative confetti dots: [left %, top %, size px, colour]
-const confetti: [number, number, number, string][] = [
-  [6, 12, 22, 'bg-yellow-300'],
-  [18, 78, 14, 'bg-cyan-300'],
-  [30, 8, 12, 'bg-lime-300'],
-  [44, 88, 20, 'bg-yellow-300'],
-  [62, 6, 16, 'bg-cyan-300'],
-  [76, 82, 12, 'bg-lime-300'],
-  [88, 18, 24, 'bg-yellow-300'],
-  [94, 60, 14, 'bg-white'],
-  [3, 52, 16, 'bg-white'],
-  [52, 22, 10, 'bg-white'],
+import Logo from '@/components/Logo'
+
+const steps = [
+  { emoji: '✍🏾', title: 'Make a poll', text: 'A question and up to 6 options. Jollof, songs, aso-ebi colours…' },
+  { emoji: '📺', title: 'Show the QR code', text: 'Put it on the big screen. Guests scan and tap. No sign-up.' },
+  { emoji: '💃🏾', title: 'Watch the votes roll in', text: 'Bars move live, emoji fly, and the winner gets crowned.' },
 ]
 
 export default function Home() {
   return (
-    <main className="relative flex flex-1 flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-fuchsia-600 via-orange-500 to-yellow-400 px-6 py-16 font-sans text-white">
-      {confetti.map(([left, top, size, colour], i) => (
-        <span
-          key={i}
-          aria-hidden="true"
-          className={`absolute rounded-full opacity-80 ${colour}`}
-          style={{ left: `${left}%`, top: `${top}%`, width: size, height: size }}
-        />
-      ))}
+    <main className="ankara-page flex flex-1 flex-col">
+      <div className="ankara-strip" />
+      <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-6 py-8">
+        <header className="flex items-center justify-between gap-4">
+          <Logo />
+          <Link href="/login" className="btn btn-plum btn-sm border-gold-400/70">
+            Host login
+          </Link>
+        </header>
 
-      <div className="relative flex max-w-5xl flex-col items-center text-center">
-        <p className="mb-6 rounded-full bg-black/20 px-5 py-2 text-sm font-bold uppercase tracking-[0.3em] sm:text-base">
-          🎉 It&apos;s a party
-        </p>
+        <section className="grid flex-1 items-center gap-12 py-12 lg:grid-cols-[1.3fr_1fr] lg:py-16">
+          <div>
+            <p className="badge border-gold-400 bg-plum-950 text-gold-300">✦ Live polls for the party</p>
+            <h1 className="font-display mt-6 text-[clamp(3.5rem,11vw,8.5rem)] font-black leading-[0.88]">
+              Owambe
+              <br />
+              <span className="gold-shimmer">Polls</span>
+            </h1>
+            <p className="mt-8 max-w-xl text-2xl font-semibold leading-snug text-cream-100 sm:text-3xl">
+              Make a poll. Show the QR code. Watch the votes roll in.
+            </p>
+            <div className="mt-10 flex flex-wrap items-center gap-4">
+              <Link href="/dashboard" className="btn btn-gold btn-lg">
+                Start a poll <span aria-hidden="true">→</span>
+              </Link>
+              <p className="text-cream-100/80">Free for hosts · guests never sign up</p>
+            </div>
+          </div>
 
-        <h1 className="text-[clamp(3.5rem,14vw,10rem)] font-black leading-[0.9] tracking-tight drop-shadow-[0_6px_0_rgba(0,0,0,0.25)]">
-          Owambe
-          <br />
-          <span className="text-yellow-200">Polls</span>
-        </h1>
+          {/* A sample of the big screen, so visitors see what they're getting */}
+          <div aria-hidden="true" className="ankara-bold relative rotate-2 rounded-[2rem] border-[3px] border-plum-950 p-4 shadow-[12px_12px_0_var(--color-coral-500)]">
+            <div className="rounded-[1.4rem] bg-plum-950/90 p-6">
+              <p className="font-display text-xs font-bold uppercase tracking-[0.25em] text-coral-400">Live now</p>
+              <p className="font-display mt-2 text-2xl font-black text-cream-50">Whose jollof wins?</p>
+              {[
+                ['Nigerian', 64, 'bg-gold-400'],
+                ['Ghanaian', 28, 'bg-coral-500'],
+                ['Mama Put', 8, 'bg-teal-400'],
+              ].map(([label, pct, colour]) => (
+                <div key={label as string} className="mt-4">
+                  <div className="mb-1 flex justify-between font-bold text-cream-50">
+                    <span>{pct === 64 ? '👑 ' : ''}{label}</span>
+                    <span>{pct}%</span>
+                  </div>
+                  <div className="h-5 overflow-hidden rounded-full border-2 border-plum-950 bg-plum-800">
+                    <div className={`h-full rounded-full ${colour}`} style={{ width: `${pct}%` }} />
+                  </div>
+                </div>
+              ))}
+              <p className="mt-5 text-3xl">🔥 💃🏾 😂 👏🏾</p>
+            </div>
+          </div>
+        </section>
 
-        <p className="mt-8 max-w-2xl text-xl font-semibold sm:text-3xl">
-          Make a poll. Show the QR code. Watch the votes roll in.
-        </p>
-
-        <Link
-          href="/dashboard"
-          className="mt-12 inline-flex items-center gap-3 rounded-full bg-black px-10 py-5 text-2xl font-black text-yellow-300 shadow-[0_8px_0_rgba(0,0,0,0.3)] transition hover:-translate-y-1 hover:bg-zinc-900 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-white active:translate-y-1 sm:px-14 sm:py-6 sm:text-4xl"
-        >
-          Start a poll <span aria-hidden="true">→</span>
-        </Link>
+        <section className="grid gap-5 pb-6 md:grid-cols-3">
+          {steps.map((step, i) => (
+            <div key={step.title} className="card p-6">
+              <p className="text-4xl" aria-hidden="true">{step.emoji}</p>
+              <p className="font-display mt-4 text-lg font-black">
+                <span className="text-coral-500">{i + 1}.</span> {step.title}
+              </p>
+              <p className="mt-2 text-plum-800">{step.text}</p>
+            </div>
+          ))}
+        </section>
       </div>
+      <div className="ankara-strip rotate-180" />
     </main>
   )
 }

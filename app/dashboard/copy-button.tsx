@@ -7,22 +7,19 @@ export default function CopyButton({ path }: { path: string }) {
   const [copied, setCopied] = useState(false)
 
   async function copy() {
+    const url = new URL(path, window.location.origin).toString()
     try {
-      await navigator.clipboard.writeText(new URL(path, window.location.origin).toString())
+      await navigator.clipboard.writeText(url)
       setCopied(true)
       setTimeout(() => setCopied(false), 2000)
     } catch {
-      window.prompt('Copy this link:', new URL(path, window.location.origin).toString())
+      window.prompt('Copy this link:', url)
     }
   }
 
   return (
-    <button
-      type="button"
-      onClick={copy}
-      className="rounded-full border-2 border-black bg-yellow-300 px-4 py-1.5 text-sm font-black text-black transition hover:bg-yellow-200"
-    >
-      {copied ? 'Copied!' : 'Copy'}
+    <button type="button" onClick={copy} className="btn btn-teal btn-sm">
+      {copied ? 'Copied! ✓' : 'Copy link'}
     </button>
   )
 }

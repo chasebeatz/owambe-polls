@@ -1,40 +1,236 @@
 @import "tailwindcss";
 
+/* ---------------------------------------------------------------------------
+   Owambe Polls: Ankara party theme
+   Deep aso-oke purple, gold, coral and teal, with wax-print patterns.
+--------------------------------------------------------------------------- */
+
+@theme {
+  --color-plum-950: #16041f;
+  --color-plum-900: #2b0a3d;
+  --color-plum-800: #3d1257;
+  --color-plum-700: #5a1d7a;
+  --color-plum-600: #7a2ea0;
+  --color-gold-300: #ffe08a;
+  --color-gold-400: #ffc83d;
+  --color-gold-500: #f5a800;
+  --color-coral-400: #ff7a59;
+  --color-coral-500: #ff5a36;
+  --color-teal-400: #2dd4bf;
+  --color-teal-500: #14b8a6;
+  --color-hibiscus-400: #ff5fa2;
+  --color-leaf-400: #8bd450;
+  --color-cream-50: #fff8ec;
+  --color-cream-100: #fdecc8;
+  --color-cream-200: #f7dca6;
+
+  --font-display: var(--font-unbounded), system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Wax-print tile: diamonds, dots and leaf shapes */
+  --ankara-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke-width='3'%3E%3Cpath d='M48 6 L90 48 L48 90 L6 48 Z' stroke='%23ffc83d' stroke-opacity='.55'/%3E%3Cpath d='M48 26 L70 48 L48 70 L26 48 Z' stroke='%23ff7a59' stroke-opacity='.6'/%3E%3C/g%3E%3Ccircle cx='48' cy='48' r='6' fill='%232dd4bf' fill-opacity='.7'/%3E%3Ccircle cx='0' cy='0' r='9' fill='%23ff5fa2' fill-opacity='.45'/%3E%3Ccircle cx='96' cy='0' r='9' fill='%23ff5fa2' fill-opacity='.45'/%3E%3Ccircle cx='0' cy='96' r='9' fill='%23ff5fa2' fill-opacity='.45'/%3E%3Ccircle cx='96' cy='96' r='9' fill='%23ff5fa2' fill-opacity='.45'/%3E%3Cpath d='M48 0 Q56 12 48 22 Q40 12 48 0Z M48 96 Q56 84 48 74 Q40 84 48 96Z M0 48 Q12 40 22 48 Q12 56 0 48Z M96 48 Q84 40 74 48 Q84 56 96 48Z' fill='%23ffc83d' fill-opacity='.5'/%3E%3C/svg%3E");
+  /* Border strip: zig-zag triangles */
+  --ankara-strip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='16' viewBox='0 0 40 16'%3E%3Crect width='40' height='16' fill='%232b0a3d'/%3E%3Cpath d='M0 16 L10 2 L20 16Z' fill='%23ffc83d'/%3E%3Cpath d='M20 16 L30 2 L40 16Z' fill='%23ff7a59'/%3E%3Ccircle cx='20' cy='5' r='2.5' fill='%232dd4bf'/%3E%3Ccircle cx='0' cy='5' r='2.5' fill='%232dd4bf'/%3E%3Ccircle cx='40' cy='5' r='2.5' fill='%232dd4bf'/%3E%3C/svg%3E");
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--color-plum-900);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-plum-900);
+  color: var(--color-cream-50);
+  font-family: var(--font-sans);
 }
+
+/* Full-page Ankara backdrop: the pattern sits faintly over deep purple */
+.ankara-page {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at top, rgb(122 46 160 / 0.55), transparent 60%),
+    radial-gradient(ellipse at bottom right, rgb(255 90 54 / 0.25), transparent 55%),
+    var(--color-plum-900);
+}
+.ankara-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--ankara-tile);
+  background-size: 96px 96px;
+  opacity: 0.18;
+  pointer-events: none;
+}
+
+/* Bold pattern used in panels and on the home page hero */
+.ankara-bold {
+  background-color: var(--color-plum-800);
+  background-image: var(--ankara-tile);
+  background-size: 72px 72px;
+}
+
+.ankara-strip {
+  height: 16px;
+  background-image: var(--ankara-strip);
+  background-size: 40px 16px;
+  background-repeat: repeat-x;
+}
+
+/* Display type */
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+/* Sticker-style card: cream with a plum outline and gold offset shadow */
+.card {
+  background: var(--color-cream-50);
+  color: var(--color-plum-900);
+  border: 3px solid var(--color-plum-950);
+  border-radius: 1.75rem;
+  box-shadow: 8px 8px 0 var(--color-gold-400);
+}
+
+.card-dark {
+  background: rgb(22 4 31 / 0.72);
+  color: var(--color-cream-50);
+  border: 2px solid rgb(255 200 61 / 0.45);
+  border-radius: 1.75rem;
+  backdrop-filter: blur(6px);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 3px solid var(--color-plum-950);
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  padding: 0.7rem 1.4rem;
+  box-shadow: 4px 4px 0 var(--color-plum-950);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+  cursor: pointer;
+}
+.btn:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--color-plum-950);
+}
+.btn:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--color-plum-950);
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+.btn:focus-visible,
+.field:focus-visible {
+  outline: 4px solid var(--color-teal-400);
+  outline-offset: 3px;
+}
+.btn-gold { background: var(--color-gold-400); color: var(--color-plum-950); }
+.btn-coral { background: var(--color-coral-500); color: var(--color-cream-50); }
+.btn-teal { background: var(--color-teal-400); color: var(--color-plum-950); }
+.btn-cream { background: var(--color-cream-50); color: var(--color-plum-900); }
+.btn-plum { background: var(--color-plum-900); color: var(--color-gold-400); }
+.btn-sm { padding: 0.4rem 0.9rem; font-size: 0.85rem; border-width: 2px; box-shadow: 3px 3px 0 var(--color-plum-950); }
+.btn-lg { padding: 1.1rem 2.4rem; font-size: 1.4rem; }
+
+/* Form fields */
+.field {
+  width: 100%;
+  background: #fff;
+  color: var(--color-plum-950);
+  border: 3px solid var(--color-plum-950);
+  border-radius: 1rem;
+  padding: 0.8rem 1rem;
+  font-size: 1.1rem;
+}
+.field::placeholder { color: rgb(61 18 87 / 0.45); }
+.field-label {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-plum-700);
+}
+
+/* Small pill badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 2px solid var(--color-plum-950);
+  border-radius: 999px;
+  padding: 0.2rem 0.75rem;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ---------------------------------------------------------------------------
+   Animations
+--------------------------------------------------------------------------- */
 
 /* Celebration after voting: emoji fall down the screen once. */
 @keyframes confetti-fall {
   0% { transform: translateY(0) rotate(0deg); opacity: 1; }
   100% { transform: translateY(110vh) rotate(540deg); opacity: 0; }
 }
+.confetti-piece { animation: confetti-fall 2.6s ease-in forwards; }
 
-.confetti-piece {
-  animation: confetti-fall 2.6s ease-in forwards;
+/* Live reactions float up the big screen */
+@keyframes reaction-float {
+  0% { transform: translateY(0) scale(0.6); opacity: 0; }
+  10% { opacity: 1; transform: translateY(-8vh) scale(1.1); }
+  100% { transform: translateY(-85vh) scale(1); opacity: 0; }
+}
+.reaction-float { animation: reaction-float 3.2s ease-out forwards; }
+
+/* Winner reveal: drumroll shake, then the crown pops in */
+@keyframes drumroll {
+  0%, 100% { transform: rotate(0) scale(1); }
+  25% { transform: rotate(-4deg) scale(1.05); }
+  75% { transform: rotate(4deg) scale(1.05); }
+}
+.drumroll { animation: drumroll 0.25s linear infinite; }
+
+@keyframes pop-in {
+  0% { transform: scale(0.2) rotate(-12deg); opacity: 0; }
+  70% { transform: scale(1.12) rotate(3deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0); }
+}
+.pop-in { animation: pop-in 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.4) both; }
+
+@keyframes shimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+.gold-shimmer {
+  background: linear-gradient(90deg, var(--color-gold-300), var(--color-gold-500), var(--color-coral-400), var(--color-gold-300));
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 4s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .confetti-piece { display: none; }
+  .confetti-piece,
+  .reaction-float { display: none; }
+  .drumroll,
+  .pop-in,
+  .gold-shimmer { animation: none; }
 }
