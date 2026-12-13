@@ -1,7 +1,7 @@
 export default function Loading() {
   return (
-    <main className="flex flex-1 items-center justify-center bg-gradient-to-br from-fuchsia-600 via-orange-500 to-yellow-400 px-6 font-sans">
-      <p className="animate-pulse text-3xl font-black text-white">Loading the poll… 🎶</p>
+    <main className="ankara-page flex flex-1 items-center justify-center px-6">
+      <p className="font-display animate-pulse text-3xl font-black text-gold-400">Loading the poll… 🎶</p>
     </main>
   )
 }

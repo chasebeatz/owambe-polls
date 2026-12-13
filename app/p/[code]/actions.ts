@@ -3,20 +3,24 @@
 import { cookies } from 'next/headers'
 import { redirect } from 'next/navigation'
 
+import { CODE } from '@/lib/polls'
 import { createClient } from '@/lib/supabase/server'
 
 export type VoteState = { message: string }
 
-const CODE = /^[a-z0-9]{6}$/
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+// Where to send the guest after voting: the poll page or an event page. Nothing else.
+const BACK = /^\/(p|e)\/[a-z0-9]{6}$/
 const ONE_YEAR = 60 * 60 * 24 * 365
 
 export async function vote(prevState: VoteState, formData: FormData): Promise<VoteState> {
-  // Never trust input: check the code and option id before using them.
+  // Never trust input: check the code, option id and return page before using them.
   const code = String(formData.get('code') ?? '')
   const optionId = Number(formData.get('option_id'))
+  const backInput = String(formData.get('back') ?? '')
   if (!CODE.test(code)) return { message: 'This poll link is not valid.' }
   if (!Number.isSafeInteger(optionId) || optionId <= 0) return { message: 'Please tap one of the options.' }
+  const back = BACK.test(backInput) ? backInput : `/p/${code}`
 
   // One vote per browser: a random voter_id kept in a cookie for a year.
   const cookieStore = await cookies()
@@ -42,10 +46,11 @@ export async function vote(prevState: VoteState, formData: FormData): Promise<Vo
     .from('votes')
     .insert({ poll_id: poll.id, option_id: optionId, voter_id: voterId })
 
-  if (error?.code === '23505') redirect(`/p/${code}?error=voted`) // unique (poll_id, voter_id)
-  if (error?.code === '42501') redirect(`/p/${code}?error=closed`) // RLS: poll is not open
+  // Messages carry the poll's code, so they don't linger when an event moves to the next poll.
+  if (error?.code === '23505') redirect(`${back}?error=voted&poll=${code}`) // unique (poll_id, voter_id)
+  if (error?.code === '42501') redirect(`${back}?error=closed&poll=${code}`) // RLS: closed or timer ran out
   if (error?.code === '23503') return { message: "That option isn't part of this poll." }
   if (error) return { message: 'Could not save your vote. Please try again.' }
 
-  redirect(`/p/${code}?voted=1`)
+  redirect(`${back}?voted=${code}`)
 }
