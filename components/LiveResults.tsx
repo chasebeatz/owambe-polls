@@ -102,7 +102,7 @@ export default function LiveResults({ pollId, initialResults, initialTotal, init
 
       {hidden ? (
         <div className={`card-dark text-center ${big ? 'px-8 py-14' : 'px-6 py-10'}`}>
-          <p className={big ? 'text-8xl' : 'text-6xl'} aria-hidden="true">
+          <p className={`wobble ${big ? 'text-8xl' : 'text-6xl'}`} aria-hidden="true">
             🤫
           </p>
           <p className={`font-display mt-4 font-black text-gold-400 ${big ? 'text-5xl' : 'text-2xl'}`}>
@@ -122,7 +122,7 @@ export default function LiveResults({ pollId, initialResults, initialTotal, init
               <li key={r.option_id}>
                 <div className="mb-2 flex items-baseline justify-between gap-4">
                   <span className={`font-display font-bold ${big ? 'text-4xl' : 'text-xl'} ${isWinner ? 'text-gold-400' : ''}`}>
-                    {isWinner ? '👑 ' : ''}
+                    {isWinner ? <span className="bounce-tilt mr-2">👑</span> : null}
                     {r.label}
                   </span>
                   <span className={`shrink-0 font-semibold text-cream-100 ${big ? 'text-2xl' : 'text-base'}`}>
@@ -136,7 +136,7 @@ export default function LiveResults({ pollId, initialResults, initialTotal, init
                   }`}
                 >
                   <div
-                    className={`h-full rounded-full transition-[width] duration-700 ease-out ${colourFor(i).bar}`}
+                    className={`bar-live h-full rounded-full transition-[width] duration-700 ease-out ${colourFor(i).bar}`}
                     style={{ width: `${percent}%` }}
                   />
                 </div>
@@ -156,7 +156,7 @@ export default function LiveResults({ pollId, initialResults, initialTotal, init
 function StatusLine({ open, closesAt, big }: { open: boolean; closesAt: string | null; big: boolean }) {
   if (!open) {
     return big ? (
-      <p className="font-display rounded-3xl border-4 border-plum-950 bg-gold-400 px-8 py-5 text-center text-[clamp(2.25rem,4.5vw,4rem)] font-black uppercase text-plum-950 shadow-[8px_8px_0_var(--color-coral-500)]">
+      <p className="pop-in font-display rounded-3xl border-4 border-plum-950 bg-gold-400 px-8 py-5 text-center text-[clamp(2.25rem,4.5vw,4rem)] font-black uppercase text-plum-950 shadow-[8px_8px_0_var(--color-coral-500)]">
         🔒 Voting closed
       </p>
     ) : (
@@ -166,7 +166,7 @@ function StatusLine({ open, closesAt, big }: { open: boolean; closesAt: string |
   if (closesAt) {
     return (
       <p
-        className={`font-display inline-flex items-center gap-3 rounded-full border-2 border-plum-950 bg-coral-500 font-black text-cream-50 ${
+        className={`glow-pulse font-display inline-flex items-center gap-3 rounded-full border-2 border-plum-950 bg-coral-500 font-black text-cream-50 ${
           big ? 'px-7 py-3 text-4xl' : 'px-4 py-1.5 text-lg'
         }`}
       >

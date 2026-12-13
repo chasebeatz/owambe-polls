@@ -6,6 +6,7 @@ import { createClient } from '@/lib/supabase/server'
 import LiveResults from './LiveResults'
 import Logo from './Logo'
 import { ReactionStream } from './Reactions'
+import PartyBackdrop from './PartyBackdrop'
 
 type PresentPoll = PollState & { id: number; question: string }
 
@@ -25,6 +26,7 @@ export default async function PresentScreen({
 
   return (
     <main className="ankara-page flex min-h-screen flex-1 flex-col overflow-hidden">
+      <PartyBackdrop />
       <div className="ankara-strip" />
       {poll ? <ReactionStream pollId={poll.id} /> : null}
 
@@ -58,7 +60,7 @@ export default async function PresentScreen({
               </>
             ) : (
               <div className="pt-10">
-                <p className="text-8xl" aria-hidden="true">
+                <p className="bounce-tilt text-8xl" aria-hidden="true">
                   🎶
                 </p>
                 <h1 className="font-display mt-6 text-[clamp(2.5rem,5vw,5rem)] font-black leading-tight text-gold-400">
@@ -69,7 +71,7 @@ export default async function PresentScreen({
             )}
           </div>
 
-          <aside className="card flex flex-col items-center gap-4 p-6 text-center lg:sticky lg:top-10">
+          <aside className="card qr-glow flex flex-col items-center gap-4 p-6 text-center lg:sticky lg:top-10">
             <p className="font-display text-3xl font-black">Scan to vote 📱</p>
             <div className="rounded-2xl border-[3px] border-plum-950 bg-white p-3">
               <QRCodeSVG value={shareUrl} size={320} marginSize={1} level="M" fgColor="#16041f" className="h-auto w-64 lg:w-80" />

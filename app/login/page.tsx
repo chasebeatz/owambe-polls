@@ -5,12 +5,14 @@ import { useActionState } from 'react'
 import Logo from '@/components/Logo'
 
 import { authenticate } from './actions'
+import PartyBackdrop from '@/components/PartyBackdrop'
 
 export default function LoginPage() {
   const [state, action, isPending] = useActionState(authenticate, { message: '' })
 
   return (
     <main className="ankara-page flex flex-1 flex-col">
+      <PartyBackdrop />
       <div className="ankara-strip" />
       <div className="flex flex-1 flex-col items-center justify-center px-5 py-10">
         <div className="mb-8">

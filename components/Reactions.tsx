@@ -49,7 +49,7 @@ export function ReactionBar({ pollId }: { pollId: number }) {
             type="button"
             onClick={(e) => send(emoji, e.timeStamp)}
             aria-label={`Send ${emoji}`}
-            className={`aspect-square rounded-2xl bg-plum-800 text-3xl transition active:scale-90 ${
+            className={`react-btn aspect-square rounded-2xl bg-plum-800 text-3xl transition active:scale-90 ${
               pressed === emoji ? 'scale-125 bg-plum-600' : ''
             }`}
           >

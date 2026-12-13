@@ -1,6 +1,7 @@
 import Link from 'next/link'
 
 import Logo from '@/components/Logo'
+import PartyBackdrop from '@/components/PartyBackdrop'
 
 const steps = [
   { emoji: '✍🏾', title: 'Make a poll', text: 'A question and up to 6 options. Jollof, songs, aso-ebi colours…' },
@@ -11,6 +12,7 @@ const steps = [
 export default function Home() {
   return (
     <main className="ankara-page flex flex-1 flex-col">
+      <PartyBackdrop />
       <div className="ankara-strip" />
       <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-6 py-8">
         <header className="flex items-center justify-between gap-4">
@@ -22,7 +24,7 @@ export default function Home() {
 
         <section className="grid flex-1 items-center gap-12 py-12 lg:grid-cols-[1.3fr_1fr] lg:py-16">
           <div>
-            <p className="badge border-gold-400 bg-plum-950 text-gold-300">✦ Live polls for the party</p>
+            <p className="badge bob border-gold-400 bg-plum-950 text-gold-300">✦ Live polls for the party</p>
             <h1 className="font-display mt-6 text-[clamp(3.5rem,11vw,8.5rem)] font-black leading-[0.88]">
               Owambe
               <br />
@@ -40,7 +42,7 @@ export default function Home() {
           </div>
 
           {/* A sample of the big screen, so visitors see what they're getting */}
-          <div aria-hidden="true" className="ankara-bold relative rotate-2 rounded-[2rem] border-[3px] border-plum-950 p-4 shadow-[12px_12px_0_var(--color-coral-500)]">
+          <div aria-hidden="true" className="ankara-bold float-tilt relative rotate-2 rounded-[2rem] border-[3px] border-plum-950 p-4 shadow-[12px_12px_0_var(--color-coral-500)]">
             <div className="rounded-[1.4rem] bg-plum-950/90 p-6">
               <p className="font-display text-xs font-bold uppercase tracking-[0.25em] text-coral-400">Live now</p>
               <p className="font-display mt-2 text-2xl font-black text-cream-50">Whose jollof wins?</p>
@@ -55,11 +57,15 @@ export default function Home() {
                     <span>{pct}%</span>
                   </div>
                   <div className="h-5 overflow-hidden rounded-full border-2 border-plum-950 bg-plum-800">
-                    <div className={`h-full rounded-full ${colour}`} style={{ width: `${pct}%` }} />
+                    <div className={`bar-live h-full rounded-full ${colour}`} style={{ width: `${pct}%` }} />
                   </div>
                 </div>
               ))}
-              <p className="mt-5 text-3xl">🔥 💃🏾 😂 👏🏾</p>
+              <p className="mt-5 flex gap-3 text-3xl">
+                {['🔥', '💃🏾', '😂', '👏🏾'].map((e, i) => (
+                  <span key={e} className="bounce-tilt" style={{ animationDelay: `${i * 0.2}s` }}>{e}</span>
+                ))}
+              </p>
             </div>
           </div>
         </section>
@@ -67,7 +73,9 @@ export default function Home() {
         <section className="grid gap-5 pb-6 md:grid-cols-3">
           {steps.map((step, i) => (
             <div key={step.title} className="card p-6">
-              <p className="text-4xl" aria-hidden="true">{step.emoji}</p>
+              <p className="text-4xl" aria-hidden="true">
+                <span className="bounce-tilt" style={{ animationDelay: `${i * 0.3}s` }}>{step.emoji}</span>
+              </p>
               <p className="font-display mt-4 text-lg font-black">
                 <span className="text-coral-500">{i + 1}.</span> {step.title}
               </p>

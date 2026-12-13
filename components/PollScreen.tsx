@@ -100,7 +100,7 @@ export default async function PollScreen({
       ) : (
         <div>
           {poll.closes_at ? (
-            <p className="font-display mb-4 inline-flex items-center gap-2 rounded-full border-2 border-plum-950 bg-coral-500 px-4 py-1.5 text-lg font-black text-cream-50">
+            <p className="glow-pulse font-display mb-4 inline-flex items-center gap-2 rounded-full border-2 border-plum-950 bg-coral-500 px-4 py-1.5 text-lg font-black text-cream-50">
               Closes in <Countdown closesAt={poll.closes_at} doneText="now!" />
             </p>
           ) : null}

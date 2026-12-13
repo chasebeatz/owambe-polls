@@ -22,7 +22,8 @@ export default function VoteButtons({ code, back, options }: { code: string; bac
           name="option_id"
           value={option.id}
           disabled={isPending}
-          className={`font-display flex w-full items-center gap-4 rounded-[1.75rem] border-[3px] border-plum-950 px-5 py-5 text-left text-2xl font-black shadow-[6px_6px_0_var(--color-plum-950)] transition active:translate-x-1 active:translate-y-1 active:shadow-[2px_2px_0_var(--color-plum-950)] disabled:opacity-60 sm:text-3xl ${
+          style={{ animationDelay: `${i * 0.09}s` }}
+          className={`slide-pop vote-btn font-display flex w-full items-center gap-4 rounded-[1.75rem] border-[3px] border-plum-950 px-5 py-5 text-left text-2xl font-black shadow-[6px_6px_0_var(--color-plum-950)] transition active:translate-x-1 active:translate-y-1 active:shadow-[2px_2px_0_var(--color-plum-950)] disabled:opacity-60 sm:text-3xl ${
             colourFor(i).button
           }`}
         >

@@ -20,10 +20,12 @@ import CopyButton from './copy-button'
 import { type HostEvent, type HostPoll, loadDashboard } from './data'
 import NewEventForm from './new-event-form'
 import NewPollForm from './new-poll-form'
+import PartyBackdrop from '@/components/PartyBackdrop'
 
 export default function DashboardPage() {
   return (
     <main className="ankara-page flex flex-1 flex-col">
+      <PartyBackdrop />
       <div className="ankara-strip" />
       <div className="mx-auto w-full max-w-6xl space-y-10 px-5 py-8 sm:px-8">
         <header className="flex flex-wrap items-center justify-between gap-4">

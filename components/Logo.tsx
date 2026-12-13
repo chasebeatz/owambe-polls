@@ -11,7 +11,7 @@ export default function Logo({ size = 'md' }: { size?: 'md' | 'lg' }) {
     >
       <span
         aria-hidden="true"
-        className={`inline-block rotate-45 border-2 border-plum-950 bg-gold-400 shadow-[3px_3px_0_var(--color-coral-500)] ${
+        className={`gem-spin inline-block rotate-45 border-2 border-plum-950 bg-gold-400 shadow-[3px_3px_0_var(--color-coral-500)] ${
           size === 'lg' ? 'h-6 w-6' : 'h-4 w-4'
         }`}
       />
